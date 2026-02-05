@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMM | Ethical Hacker Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --accent-pink: #ffb6c1;
+            --dark-bg: #0a0a0a;
+            --card-bg: #161616;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #e5e7eb;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .pink-glow {
+            text-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+        }
+
+        .pink-border {
+            border: 1px solid var(--accent-pink);
+        }
+
+        .pink-bg {
+            background-color: var(--accent-pink);
+        }
+
+        .pink-text {
+            color: var(--accent-pink);
+        }
+
+        .terminal-box {
+            background: #000;
+            border-left: 4px solid var(--accent-pink);
+            padding: 1rem;
+            position: relative;
+        }
+
+        .nav-glass {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 182, 193, 0.2);
+        }
+
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+        }
+
+        .active-modal {
+            display: flex;
+        }
+
+        input {
+            background: #111 !important;
+            border: 1px solid #333 !important;
+            color: white !important;
+        }
+
+        input:focus {
+            border-color: var(--accent-pink) !important;
+            outline: none;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.1);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="nav-glass fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-bold pink-text pink-glow tracking-tighter">
+            <i class="fas fa-user-secret mr-2"></i>KMM_
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest">
+            <a href="#home" class="hover:text-pink-300 transition">Home</a>
+            <a href="#about" class="hover:text-pink-300 transition">Intelligence</a>
+            <a href="#projects" class="hover:text-pink-300 transition">Operations</a>
+            <button onclick="toggleModal('loginModal')" class="pink-border pink-text px-4 py-1 hover:bg-pink-100 hover:text-black transition duration-300 rounded">Access Portal</button>
+        </div>
+        <button class="md:hidden pink-text text-2xl" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="max-w-4xl w-full">
+            <div class="terminal-box mb-8">
+                <p class="pink-text mb-2">$ whoami</p>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">KMM. <span class="text-gray-500">Ethical Hacker.</span></h1>
+                <p class="text-lg text-gray-400 leading-relaxed">
+                    Specializing in offensive security, penetration testing, and vulnerability research. 
+                    I secure the digital landscape by thinking like the adversary.
+                </p>
+            </div>
+            <div class="flex space-x-4">
+                <button class="pink-bg text-black font-bold px-8 py-3 rounded hover:opacity-80 transition" onclick="document.getElementById('projects').scrollIntoView()">View Projects</button>
+                <button class="border border-gray-700 px-8 py-3 rounded hover:border-pink-300 transition" onclick="toggleModal('loginModal')">Contact Command</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="about" class="py-20 bg-[#0f0f0f] px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 flex items-center">
+                <span class="pink-text mr-4">01.</span> Expertise Matrix
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="skill-card p-8 bg-[#161616] rounded-lg border border-gray-800 transition-all duration-300">
+                    <i class="fas fa-shield-alt text-3xl pink-text mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Penetration Testing</h3>
+                    <p class="text-gray-400 text-sm">Comprehensive assessment of web applications, networks, and cloud infrastructure.</p>
+                </div>
+                <div class="skill-card p-8 bg-[#161616] rounded-lg border border-gray-800 transition-all duration-300">
+                    <i class="fas fa-code text-3xl pink-text mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Exploit Development</h3>
+                    <p class="text-gray-400 text-sm">Crafting custom scripts and payloads to identify deep-seated architectural flaws.</p>
+                </div>
+                <div class="skill-card p-8 bg-[#161616] rounded-lg border border-gray-800 transition-all duration-300">
+                    <i class="fas fa-search text-3xl pink-text mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Forensics</h3>
+                    <p class="text-gray-400 text-sm">Post-incident analysis and digital evidence recovery to understand breach vectors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 flex items-center">
+                <span class="pink-text mr-4">02.</span> Recent Operations
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="group relative overflow-hidden rounded-xl bg-gray-900 border border-gray-800">
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <i class="far fa-folder text-4xl pink-text"></i>
+                            <div class="flex space-x-4 text-gray-400">
+                                <i class="fab fa-github hover:text-pink-300 cursor-pointer"></i>
+                                <i class="fas fa-external-link-alt hover:text-pink-300 cursor-pointer"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 group-hover:text-pink-200 transition">ShadowScan Framework</h3>
+                        <p class="text-gray-400 mb-4">Automated reconnaissance tool for discovering hidden subdomains and open ports using asynchronous probes.</p>
+                        <div class="flex space-x-3 text-xs font-mono text-pink-300 opacity-70">
+                            <span>Python</span>
+                            <span>Go</span>
+                            <span>Docker</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-xl bg-gray-900 border border-gray-800">
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <i class="far fa-folder text-4xl pink-text"></i>
+                            <div class="flex space-x-4 text-gray-400">
+                                <i class="fab fa-github hover:text-pink-300 cursor-pointer"></i>
+                                <i class="fas fa-external-link-alt hover:text-pink-300 cursor-pointer"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 group-hover:text-pink-200 transition">AuthBypass Pro</h3>
+                        <p class="text-gray-400 mb-4">A toolkit designed to test JWT vulnerabilities and session hijacking vectors in modern OAuth implementations.</p>
+                        <div class="flex space-x-3 text-xs font-mono text-pink-300 opacity-70">
+                            <span>JavaScript</span>
+                            <span>React</span>
+                            <span>BurpSuite</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-gray-800 text-center text-gray-500 text-sm">
+        <div class="flex justify-center space-x-6 mb-4 text-xl">
+            <a href="#" class="hover:text-pink-300 transition"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="hover:text-pink-300 transition"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="hover:text-pink-300 transition"><i class="fab fa-github"></i></a>
+        </div>
+        <p>&copy; 2024 KMM SEC OPS. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Login/Register Modal -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="bg-[#111] pink-border p-8 rounded-lg w-full max-w-md relative mx-4">
+            <button onclick="toggleModal('loginModal')" class="absolute top-4 right-4 text-gray-500 hover:text-white">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div id="loginForm">
+                <h2 class="text-2xl font-bold mb-6 pink-text">Terminal Login</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs uppercase text-gray-500 mb-1">Access ID</label>
+                        <input type="text" id="loginId" class="w-full p-3 rounded" placeholder="kmm_admin">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase text-gray-500 mb-1">Secret Key</label>
+                        <input type="password" id="loginPass" class="w-full p-3 rounded" placeholder="••••••••">
+                    </div>
+                    <button onclick="handleAuth('login')" class="w-full pink-bg text-black font-bold py-3 rounded mt-4">Authenticate</button>
+                    <p class="text-center text-sm text-gray-400 mt-4">
+                        New operative? <a href="#" onclick="switchForm('register')" class="pink-text">Request Access</a>
+                    </p>
+                </div>
+            </div>
+
+            <div id="registerForm" class="hidden">
+                <h2 class="text-2xl font-bold mb-6 pink-text">Request Credentials</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs uppercase text-gray-500 mb-1">Full Name</label>
+                        <input type="text" class="w-full p-3 rounded" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase text-gray-500 mb-1">Desired ID</label>
+                        <input type="text" class="w-full p-3 rounded" placeholder="alias_01">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase text-gray-500 mb-1">Encrypted Password</label>
+                        <input type="password" class="w-full p-3 rounded" placeholder="••••••••">
+                    </div>
+                    <button onclick="handleAuth('register')" class="w-full pink-bg text-black font-bold py-3 rounded mt-4">Submit Request</button>
+                    <p class="text-center text-sm text-gray-400 mt-4">
+                        Already have access? <a href="#" onclick="switchForm('login')" class="pink-text">Login</a>
+                    </p>
+                </div>
+            </div>
+
+            <div id="authStatus" class="hidden mt-4 p-3 bg-red-900/20 border border-red-500 text-red-500 text-xs rounded">
+                Access Denied: Invalid cryptographic signature.
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay (Simplified) -->
+    <div id="mobileMenu" class="hidden fixed inset-0 bg-black z-[60] flex flex-col items-center justify-center space-y-8 text-2xl">
+        <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 pink-text"><i class="fas fa-times"></i></button>
+        <a href="#home" onclick="toggleMobileMenu()">Home</a>
+        <a href="#about" onclick="toggleMobileMenu()">Intelligence</a>
+        <a href="#projects" onclick="toggleMobileMenu()">Operations</a>
+        <button onclick="toggleMobileMenu(); toggleModal('loginModal')" class="pink-text pink-border px-6 py-2 rounded">Portal</button>
+    </div>
+
+    <script>
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.toggle('active-modal');
+            // Reset forms when opening/closing
+            document.getElementById('authStatus').classList.add('hidden');
+        }
+
+        function switchForm(form) {
+            const login = document.getElementById('loginForm');
+            const reg = document.getElementById('registerForm');
+            const status = document.getElementById('authStatus');
+            
+            status.classList.add('hidden');
+            if(form === 'register') {
+                login.classList.add('hidden');
+                reg.classList.remove('hidden');
+            } else {
+                reg.classList.add('hidden');
+                login.classList.remove('hidden');
+            }
+        }
+
+        function handleAuth(type) {
+            const status = document.getElementById('authStatus');
+            status.classList.remove('hidden');
+            
+            if(type === 'login') {
+                status.innerText = "Error: Multi-factor authentication required for 'kmm_admin'. Check secure token.";
+                status.style.borderColor = "#ef4444";
+                status.style.color = "#ef4444";
+            } else {
+                status.innerText = "Request logged. Admin approval pending verification of cryptographic identity.";
+                status.style.borderColor = "#ffb6c1";
+                status.style.color = "#ffb6c1";
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Simple smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
